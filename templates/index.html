@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CyberScore Arena</title>
+    <style>
+        body {
+            margin: 0;
+            background: radial-gradient(circle at top, #1a1a1a, #000);
+            color: white;
+            font-family: 'Arial';
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 60px;
+            font-size: 40px;
+            text-shadow: 0 0 15px #00ffff;
+        }
+
+        .score-box {
+            margin-top: 40px;
+            font-size: 24px;
+        }
+
+        button {
+            padding: 15px 30px;
+            margin-top: 20px;
+            font-size: 18px;
+            background: #00ffff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            box-shadow: 0 0 20px #00ffff;
+            transform: scale(1.1);
+        }
+
+        a {
+            display: block;
+            margin-top: 30px;
+            color: #00ffff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>⚡ CyberScore Arena ⚡</h1>
+    <h2>Bem-vindo {{ username }}</h2>
+
+    <div class="score-box">
+        Pontuação atual:
+        <span id="score">0</span>
+    </div>
+
+    <button onclick="addPoint()">+1 Ponto</button>
+
+    <form id="scoreForm" action="/save_score" method="POST">
+        <input type="hidden" name="score" id="hiddenScore">
+    </form>
+
+    <button onclick="saveScore()">💾 Salvar Pontuação</button>
+
+    <a href="/ranking">🏆 Ver Ranking</a>
+    <a href="/logout">🚪 Sair</a>
+
+<script>
+let score = 0;
+
+function addPoint() {
+    score++;
+    document.getElementById("score").innerText = score;
+}
+
+function saveScore() {
+    document.getElementById("hiddenScore").value = score;
+    document.getElementById("scoreForm").submit();
+}
+</script>
+
+</body>
+</html>

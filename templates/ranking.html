@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ranking Elite</title>
+    <style>
+        body {
+            background: #000;
+            color: white;
+            text-align: center;
+            font-family: Arial;
+        }
+
+        table {
+            margin: auto;
+            margin-top: 50px;
+            border-collapse: collapse;
+            width: 60%;
+        }
+
+        th, td {
+            padding: 15px;
+            border-bottom: 1px solid #333;
+        }
+
+        th {
+            background: #00ffff;
+            color: black;
+        }
+
+        tr:hover {
+            background: #111;
+        }
+
+        .gold { color: gold; font-size: 22px; }
+        .silver { color: silver; font-size: 22px; }
+        .bronze { color: #cd7f32; font-size: 22px; }
+
+        a {
+            color: #00ffff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🏆 Elite Ranking 🏆</h1>
+
+    <table>
+        <tr>
+            <th>Posição</th>
+            <th>Jogador</th>
+            <th>Pontuação</th>
+        </tr>
+
+        {% for player in players %}
+        <tr>
+            <td>
+                {% if loop.index == 1 %}
+                    <span class="gold">🥇</span>
+                {% elif loop.index == 2 %}
+                    <span class="silver">🥈</span>
+                {% elif loop.index == 3 %}
+                    <span class="bronze">🥉</span>
+                {% else %}
+                    {{ loop.index }}
+                {% endif %}
+            </td>
+            <td>{{ player[0] }}</td>
+            <td>{{ player[1] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <a href="/">⬅ Voltar</a>
+
+</body>
+</html>
